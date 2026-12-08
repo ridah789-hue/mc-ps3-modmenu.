@@ -1,0 +1,25 @@
+
+name: Repository Structure Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        shell: bash
+        run: |
+          set -e
+          test -f README.md
+          test -f .gitignore
+          test -f docs/STATUS.md
+          test -f docs/BUILD_LOG.md
+          echo "Repository structure is valid."
+          echo "This test does not build a PS3 toolchain or Minecraft mod."
