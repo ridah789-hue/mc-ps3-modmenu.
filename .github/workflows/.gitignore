@@ -1,0 +1,11 @@
+build/
+dist/
+*.o
+*.elf
+*.self
+*.sprx
+*.pkg
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
